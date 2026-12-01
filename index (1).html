@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Teavelle – A Little Leaf, A Lasting Flame</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Hind+Siliguri:wght@400;500;600&display=swap">
+<style>
+:root{
+  --leaf:#1d3a2a; --leaf-2:#2a5139; --ember:#f0701f; --ember-2:#ffb347;
+  --bg:#eef1e6; --surface:#ffffff; --ink:#1c2a21; --muted:#55665b; --line:#cdd6c2; --char:#34261b;
+  --display:"Fraunces",Georgia,serif; --body:"Hind Siliguri","Segoe UI",system-ui,sans-serif;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121a15;--surface:#1a261f;--ink:#e9efe2;--muted:#a3b2a7;--line:#2c3d33;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121a15;--surface:#1a261f;--ink:#e9efe2;--muted:#a3b2a7;--line:#2c3d33;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:1.05rem;line-height:1.65}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0 0 .5em;font-weight:700}
+p{margin:0 0 1em;max-width:62ch}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ember);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 1.25rem}
+section{padding:4.5rem 0}
+h2{font-size:clamp(1.8rem,4vw,2.6rem)}
+.lead{color:var(--muted);font-size:1.15rem}
+
+/* nav */
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--leaf);color:#f3f6ec}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-top:.7rem;padding-bottom:.7rem;flex-wrap:wrap}
+.logo{font-family:var(--display);font-weight:700;font-size:1.35rem;text-decoration:none}
+nav ul{display:flex;gap:1.2rem;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav li a{text-decoration:none;font-size:.95rem;opacity:.85}
+nav li a:hover{opacity:1;text-decoration:underline}
+
+/* hero */
+.hero{background:radial-gradient(ellipse at 75% 60%,#3a2a14 0,var(--leaf) 55%);color:#f3f6ec;padding:5rem 0 5.5rem;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:3rem;align-items:center}
+.hero h1{font-size:clamp(2.6rem,7vw,5rem);letter-spacing:-.02em}
+.hero p{color:#cfdac8;font-size:1.15rem}
+.btns{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.6rem}
+.btn{display:inline-block;padding:.8rem 1.4rem;border-radius:999px;font-weight:600;text-decoration:none;background:var(--ember);color:#1b0f05}
+.btn.alt{background:transparent;color:#f3f6ec;border:1.5px solid #6f8a77}
+.btn:hover{filter:brightness(1.1)}
+.stage{display:grid;place-items:center;min-height:300px}
+.brq{position:relative;width:min(260px,70vw);aspect-ratio:1.5/1;border-radius:22px;transform:rotate(-8deg);
+  background:
+   radial-gradient(circle at 20% 30%,#5b4630 0 6px,transparent 7px),
+   radial-gradient(circle at 60% 20%,#1f150d 0 5px,transparent 6px),
+   radial-gradient(circle at 80% 65%,#5b4630 0 7px,transparent 8px),
+   radial-gradient(circle at 35% 75%,#1f150d 0 6px,transparent 7px),
+   radial-gradient(circle at 50% 50%,#6b5238 0 4px,transparent 5px),
+   linear-gradient(145deg,#4a3825,var(--char));
+  box-shadow:inset -10px -12px 24px rgba(0,0,0,.5),0 0 60px 8px rgba(240,112,31,.45),0 0 140px 30px rgba(240,112,31,.2);
+  animation:glow 3.2s ease-in-out infinite}
+.brq::after{content:"";position:absolute;inset:auto 12% -9px 12%;height:10px;border-radius:50%;background:var(--ember-2);filter:blur(8px);opacity:.8}
+@keyframes glow{50%{box-shadow:inset -10px -12px 24px rgba(0,0,0,.5),0 0 90px 14px rgba(255,150,50,.6),0 0 170px 40px rgba(240,112,31,.28)}}
+@media (prefers-reduced-motion:reduce){.brq{animation:none}html{scroll-behavior:auto}}
+
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.2rem;margin-top:2rem}
+.facts div{border-left:4px solid var(--ember);padding:.2rem 0 .2rem 1rem}
+.facts b{display:block;font-family:var(--display);font-size:1.25rem}
+.facts span{color:var(--muted);font-size:.97rem}
+
+/* process */
+.alt-bg{background:var(--surface);border-block:1px solid var(--line)}
+.steps{list-style:none;margin:2rem 0 0;padding:0;counter-reset:s;display:grid;gap:0}
+.steps li{counter-increment:s;display:grid;grid-template-columns:3.2rem 1fr;gap:1rem;padding:1.1rem 0;border-top:1px solid var(--line)}
+.steps li::before{content:counter(s);font-family:var(--display);font-size:2rem;color:var(--ember);line-height:1}
+.steps h3{font-size:1.2rem;margin-bottom:.2em}
+.steps p{margin:0;color:var(--muted)}
+.note{margin-top:1.6rem;padding:1rem 1.2rem;border-radius:12px;background:var(--bg);border:1px dashed var(--line);color:var(--muted)}
+
+/* pricing */
+.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.4rem;margin-top:2rem;max-width:720px}
+.price{background:var(--leaf);color:#f3f6ec;border-radius:20px;padding:2rem}
+.price.big{background:var(--ember);color:#1b0f05}
+.price .amt{font-family:var(--display);font-size:3.2rem;font-weight:700;line-height:1}
+.price p{margin:.6rem 0 0;opacity:.85}
+
+/* audience + plan */
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2rem;margin-top:2rem}
+.cols h3{font-size:1.25rem}
+.cols ul{margin:0;padding-left:1.1rem;color:var(--muted)}
+.cols li{margin-bottom:.4rem}
+
+/* roadmap */
+.road{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-top:1.6rem}
+.road div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.1rem}
+.road b{font-family:var(--display)}
+.road span{display:block;color:var(--muted);font-size:.95rem;margin-top:.3rem}
+.quote{font-family:var(--display);font-size:clamp(1.5rem,3.4vw,2.2rem);max-width:30ch;line-height:1.25}
+
+footer{background:var(--leaf);color:#cfdac8;padding:3rem 0 2.5rem}
+footer .logo{color:#f3f6ec;display:block;margin-bottom:.4rem}
+footer small{display:block;margin-top:1rem;opacity:.7}
+
+@media (max-width:820px){.hero .wrap{grid-template-columns:1fr}.stage{order:-1;min-height:220px}section{padding:3.2rem 0}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top">Teavelle</a>
+    <ul>
+      <li><a href="#why">Why</a></li>
+      <li><a href="#how">How it’s made</a></li>
+      <li><a href="#prices">Prices</a></li>
+      <li><a href="#customers">Customers</a></li>
+      <li><a href="#next">What’s next</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>A little leaf, a lasting flame.</h1>
+      <p>Teavelle turns used tea leaves from Bangladesh’s homes, cafés and roadside stalls into compact tea-leaf briquettes, so something we usually throw away can have value again.</p>
+      <div class="btns">
+        <a class="btn" href="#prices">See our prices</a>
+        <a class="btn alt" href="#how">How we make it</a>
+      </div>
+    </div>
+    <div class="stage" aria-hidden="true"><div class="brq"></div></div>
+  </div>
+</header>
+
+<section id="why">
+  <div class="wrap">
+    <h2>Every cup leaves something behind</h2>
+    <p class="lead">Tea is part of daily life in Bangladesh. It is brewed at home, in cafés and restaurants, and at roadside stalls, and the used leaves usually end up in the bin.</p>
+    <p>Teavelle collects those leaves, cleans and dries them, and presses them into briquettes. Our goal is an alternative solid-fuel product that reduces waste, encourages creativity and makes responsible use of the resources we already have.</p>
+    <div class="facts">
+      <div><b>Tea leaves + cornstarch</b><span>No sawdust. The product stays focused on reusing tea waste.</span></div>
+      <div><b>Natural binder</b><span>A cornstarch-based paste holds the briquette together.</span></div>
+      <div><b>Local sourcing</b><span>Planned partnerships with tea shops that supply used leaves.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt-bg" id="how">
+  <div class="wrap">
+    <h2>From used leaves to briquettes</h2>
+    <p class="lead">Five simple steps, all built around tea waste.</p>
+    <ol class="steps">
+      <li><div><h3>Collect</h3><p>Used tea leaves are gathered from households, cafés, restaurants and tea stalls.</p></div></li>
+      <li><div><h3>Clean</h3><p>The leaves are cleaned to remove unwanted material.</p></div></li>
+      <li><div><h3>Dry</h3><p>The leaves are dried before mixing so the briquettes can set properly.</p></div></li>
+      <li><div><h3>Mix and press</h3><p>The dried leaves are mixed with a cornstarch paste, then pressed into moulds.</p></div></li>
+      <li><div><h3>Dry thoroughly</h3><p>The pressed briquettes are dried until they are compact and firm.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section id="prices">
+  <div class="wrap">
+    <h2>Simple, consistent pricing</h2>
+    <p class="lead">Proposed selling prices, kept affordable for everyday households.</p>
+    <div class="prices">
+      <div class="price"><div class="amt">৳50</div><p>for 500 grams</p></div>
+      <div class="price big"><div class="amt">৳100</div><p>for 1 kilogram</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt-bg" id="customers">
+  <div class="wrap">
+    <h2>Who Teavelle is for, and how we reach them</h2>
+    <div class="cols">
+      <div>
+        <h3>Potential customers</h3>
+        <ul>
+          <li>Households</li>
+          <li>Small restaurants</li>
+          <li>Cafés</li>
+          <li>Environmentally conscious consumers</li>
+        </ul>
+      </div>
+      <div>
+        <h3>How we promote</h3>
+        <ul>
+          <li>Social media</li>
+          <li>Product demonstrations</li>
+          <li>Business fairs</li>
+          <li>Attractive eco-friendly packaging</li>
+          <li>Partnerships with local tea shops</li>
+        </ul>
+      </div>
+      <div>
+        <h3>What we cost out</h3>
+        <ul>
+          <li>Collection and ingredients</li>
+          <li>Production and drying</li>
+          <li>Packaging and labour</li>
+          <li>Marketing</li>
+        </ul>
+        <p style="margin-top:.8rem;color:var(--muted)">We add these up to find our real profit while keeping prices fair.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="next">
+  <div class="wrap">
+    <h2>What comes next</h2>
+    <p class="lead">Teavelle is an early-stage idea. We are being upfront that more testing is needed before the briquettes can be called a reliable fuel alternative.</p>
+    <div class="road">
+      <div><b>Better quality</b><span>Improve the briquettes with each batch.</span></div>
+      <div><b>Consistent process</b><span>Develop a repeatable production method.</span></div>
+      <div><b>Proper testing</b><span>Burning performance, heat output, smoke and safety.</span></div>
+      <div><b>Gradual growth</b><span>Expand into new markets step by step.</span></div>
+    </div>
+    <p class="quote" style="margin-top:3rem">Something we usually throw away may still have value when we use our imagination.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#top">Teavelle</a>
+    A Little Leaf, A Lasting Flame.
+    <small>Business fair project. Prices and testing results are proposed and subject to change.</small>
+  </div>
+</footer>
+</body>
+</html>
